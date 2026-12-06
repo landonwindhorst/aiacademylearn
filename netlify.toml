@@ -1,0 +1,11 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/api/reviews/submit"
+  to = "/api/reviews/submit"
+
+  [redirects.rate_limit]
+    window_limit = 10
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
