@@ -20,10 +20,47 @@ footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;colo
 .notice{background:#fff8e7;border:1px solid #f5e3b3;color:#71551c;padding:13px 15px;border-radius:14px;font-size:.9rem;margin-top:15px}
 @media(max-width:760px){nav{gap:10px}nav a{font-size:.8rem}.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:250px}.grid{grid-template-columns:1fr 1fr}.builder{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:1.2rem}}
 @media(max-width:520px){nav a:not(:last-child){display:none}.grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}.stats{grid-template-columns:1fr}}
+#reviews{scroll-margin-top:86px}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.review-form{margin:0;padding:24px;box-shadow:0 5px 20px #1e2b5708}
+.review-form h3,.review-feed h3{margin:0 0 6px;font-size:1.2rem;letter-spacing:-.2px}
+.review-form>p,.review-feed>p{margin:0;color:var(--muted);font-size:.92rem}
+.review-rating{min-width:0;border:0;padding:0;margin:20px 0 14px}
+.review-rating legend{font-weight:800;padding:0;margin-bottom:7px}
+.review-stars{display:flex;gap:6px;width:fit-content}
+.review-stars label{position:relative;display:grid;place-items:center;width:clamp(34px,9vw,42px);height:42px;border:1px solid var(--line);border-radius:10px;background:#f7f7ff;color:#7268a2;font-size:1.35rem;cursor:pointer}
+.review-stars input{position:absolute;width:1px;height:1px;opacity:0}
+.review-stars label:has(input:checked),.review-stars label:has(~ label input:checked){color:#5142cc;background:#eeedff;border-color:#c4bdff}
+.review-stars label:hover{border-color:var(--purple);background:#eeedff}
+.review-stars label:has(input:focus-visible){outline:2px solid var(--purple);outline-offset:2px}
+.review-stars .star-filled,.review-stars label:has(input:checked) .star-outline,.review-stars label:has(~ label input:checked) .star-outline{display:none}
+.review-stars label:has(input:checked) .star-filled,.review-stars label:has(~ label input:checked) .star-filled{display:inline}
+.review-form .field{margin-bottom:10px}
+.review-form .field textarea{display:block;min-height:108px}
+.review-note{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 16px;color:var(--muted);font-size:.82rem}
+.review-count{white-space:nowrap}
+.review-form .review-status{color:var(--green);font-weight:700;font-size:.9rem;margin:0}
+.review-form .review-status:not(:empty){margin-top:10px}
+.review-form .review-status.is-error{color:#a32b46}
+.review-form button:disabled,.review-feed button:disabled{cursor:wait;opacity:.66;transform:none}
+.review-feed{padding:24px;border:1px solid #e2defa;border-radius:22px;background:linear-gradient(135deg,#eeebff,#f8f7ff 75%)}
+.review-feed h3{display:flex;align-items:center;gap:9px}
+.review-feed h3 span{color:#594acf;font-size:1.35rem;line-height:1}
+.review-list{list-style:none;display:grid;gap:10px;padding:0;margin:14px 0 0}
+.review-list:empty{margin:0}
+.review-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.review-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.review-score{color:#5142cc;font-weight:900;letter-spacing:1px}
+.review-meta time{color:var(--muted);font-size:.82rem}
+.review-list p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-feed .review-feed-status:not(:empty){margin-top:14px}
+.review-feed .btn{margin-top:12px}
+@media(max-width:760px){.review-layout{grid-template-columns:1fr}}
+@media(max-width:520px){nav a[href="#reviews"]{display:inline}.review-form,.review-feed{padding:18px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">✨ AI <span>ACADEMY</span></div><nav><a href="#lessons">Lessons</a><a href="#builder">Prompt builder</a><a href="#quiz">Quiz</a><a href="#lessons" class="btn">Start learning</a></nav></div></header>
+<header><div class="nav"><div class="brand">✨ AI <span>ACADEMY</span></div><nav><a href="#lessons">Lessons</a><a href="#builder">Prompt builder</a><a href="#quiz">Quiz</a><a href="#reviews">Reviews</a><a href="#lessons" class="btn">Start learning</a></nav></div></header>
 <main>
 <section class="hero">
  <div><div class="eyebrow">Your friendly guide to artificial intelligence</div><h1>Learn AI.<br><span class="gradient">Make cool things.</span></h1><p>Discover what AI is, learn how to ask better questions, and use AI thoughtfully for school, creativity, and everyday projects.</p><div class="hero-actions"><a class="btn" href="#lessons" style="text-decoration:none">Explore lessons →</a><a class="btn secondary" href="#builder" style="text-decoration:none">Try the prompt builder</a></div></div>
@@ -51,6 +88,38 @@ footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;colo
  <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px"><strong id="question-count">Question 1 of 5</strong><strong id="score-label">Score: 0</strong></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><h3 id="question">What does AI stand for?</h3><div class="quiz-options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="next" onclick="nextQuestion()" disabled>Next question →</button></div>
 </section>
 <div class="notice"><strong>Remember:</strong> AI is a tool, not an all-knowing expert. Don't share passwords, your home address, or other private information. Check important answers with trustworthy sources, and follow your teacher's rules for schoolwork.</div>
+<section id="reviews" aria-labelledby="reviews-title">
+ <div class="section-head"><div><div class="eyebrow">Learner voices</div><h2 id="reviews-title">AI Academy reviews</h2><p>How was your experience? Tell us what helped or what could be better.</p></div></div>
+ <div class="review-layout">
+  <form class="panel review-form" id="review-form" method="post" aria-labelledby="review-form-title">
+   <h3 id="review-form-title">Write a review</h3>
+   <p>Your review posts publicly right away, without your name.</p>
+   <fieldset class="review-rating">
+    <legend>Your rating</legend>
+    <div class="review-stars">
+     <label><input type="radio" name="rating" value="1" aria-label="1 star" required><span class="star-outline" aria-hidden="true">☆</span><span class="star-filled" aria-hidden="true">★</span></label>
+     <label><input type="radio" name="rating" value="2" aria-label="2 stars"><span class="star-outline" aria-hidden="true">☆</span><span class="star-filled" aria-hidden="true">★</span></label>
+     <label><input type="radio" name="rating" value="3" aria-label="3 stars"><span class="star-outline" aria-hidden="true">☆</span><span class="star-filled" aria-hidden="true">★</span></label>
+     <label><input type="radio" name="rating" value="4" aria-label="4 stars"><span class="star-outline" aria-hidden="true">☆</span><span class="star-filled" aria-hidden="true">★</span></label>
+     <label><input type="radio" name="rating" value="5" aria-label="5 stars"><span class="star-outline" aria-hidden="true">☆</span><span class="star-filled" aria-hidden="true">★</span></label>
+    </div>
+   </fieldset>
+   <div class="field"><label for="review-comment">Your review</label><textarea id="review-comment" name="comment" rows="4" maxlength="600" required aria-describedby="review-privacy" placeholder="I liked… / I wish…"></textarea></div>
+   <div class="review-note"><span id="review-privacy">Leave out names, contact details, and other private information.</span><span class="review-count" id="review-count" aria-hidden="true">0 / 600</span></div>
+   <button class="btn" id="review-submit" type="submit" disabled>Post review</button>
+   <p class="review-status" id="review-submit-status" role="status"></p>
+   <noscript><p>Enable JavaScript to post a review.</p></noscript>
+  </form>
+  <div class="review-feed" aria-labelledby="review-feed-title">
+   <h3 id="review-feed-title"><span aria-hidden="true">✦</span> From the community</h3>
+   <p>Read what other learners thought of AI Academy.</p>
+   <p class="review-feed-status" id="review-feed-status" role="status"></p>
+   <ul class="review-list" id="review-list" aria-label="Published reviews"></ul>
+   <button class="btn secondary" id="review-more" type="button" hidden>Show more reviews</button>
+   <noscript><p>Enable JavaScript to read reviews.</p></noscript>
+  </div>
+ </div>
+</section>
 </main>
 <footer>Made for curious minds. Keep asking questions, keep checking answers, and keep creating. ✨</footer>
 <script>
@@ -74,5 +143,6 @@ function chooseAnswer(i){if(answered)return;answered=true;const q=questions[qi];
 function nextQuestion(){if(!answered)return;qi++;if(qi>=questions.length){document.getElementById('question-count').textContent='Quiz complete!';document.getElementById('progress').style.width='100%';document.getElementById('question').textContent=`You scored ${score} out of ${questions.length}!`;document.getElementById('options').innerHTML='';document.getElementById('feedback').textContent=score===5?'Excellent work — you know your AI basics!':'Nice effort! Review the lessons and try again.';document.getElementById('next').textContent='Try again ↻';document.getElementById('next').disabled=false;document.getElementById('next').onclick=()=>{qi=0;score=0;document.getElementById('next').onclick=nextQuestion;renderQuestion();};return;}renderQuestion();}
 renderQuestion();
 </script>
+<script type="module" src="/reviews.js"></script>
 </body>
 </html>
